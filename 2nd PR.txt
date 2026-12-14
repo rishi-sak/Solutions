@@ -1,0 +1,65 @@
+2nd PR
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main()
+{
+    int a[5] = {5, 2, 8, 1, 4};
+    int i, j, temp;
+
+    int pid = fork();
+
+    if(pid == 0)
+    {
+        printf("\nChild Process\n");
+
+        // Sort in ascending order
+        for(i = 0; i < 5; i++)
+        {
+            for(j = 0; j < 4-i; j++)
+            {
+                if(a[j] > a[j+1])
+                {
+                    temp = a[j];
+                    a[j] = a[j+1];
+                    a[j+1] = temp;
+                }
+            }
+        }
+
+        printf("Ascending order: ");
+
+        for(i = 0; i < 5; i++)
+            printf("%d ", a[i]);
+    }
+    else if(pid > 0)
+    {
+        printf("\nParent Process\n");
+
+        // Sort in descending order
+        for(i = 0; i < 5; i++)
+        {
+            for(j = 0; j < 4-i; j++)
+            {
+                if(a[j] < a[j+1])
+                {
+                    temp = a[j];
+                    a[j] = a[j+1];
+                    a[j+1] = temp;
+                }
+            }
+        }
+
+        printf("Descending order: ");
+
+        for(i = 0; i < 5; i++)
+            printf("%d ", a[i]);
+
+        wait(NULL);
+
+        printf("\nChild process completed.");
+    }
+
+    return 0;
+}

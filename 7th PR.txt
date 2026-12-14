@@ -1,0 +1,59 @@
+7th PR
+
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main()
+{
+    int p1[2], p2[2];
+    char msg[100];
+
+    pipe(p1);
+    pipe(p2);
+
+    if (fork() == 0)
+    {
+        // Child process
+        close(p1[1]);
+        close(p2[0]);
+
+        read(p1[0], msg, sizeof(msg));
+        printf("Child received: %s\n", msg);
+
+        write(p2[1], msg, sizeof(msg));
+
+        close(p1[0]);
+        close(p2[1]);
+    }
+    else
+    {
+        // Parent process
+        close(p1[0]);
+        close(p2[1]);
+
+        printf("Enter message: ");
+        scanf(" %99[^\n]", msg);
+
+        write(p1[1], msg, sizeof(msg));
+
+        read(p2[0], msg, sizeof(msg));
+        printf("Parent received: %s\n", msg);
+
+        close(p1[1]);
+        close(p2[0]);
+
+        wait(NULL);
+    }
+
+    return 0;
+}
+
+Linux commands to execute
+nano pipe.c
+Save the code using Ctrl + O, Enter, Ctrl + X.
+gcc pipe.c -o pipe
+./pipe
+
+
+sudo apt install gcc

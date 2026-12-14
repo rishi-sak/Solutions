@@ -1,0 +1,73 @@
+1st PR
+#!/bin/bash
+
+while true
+do
+    echo "1. Create Address Book"
+    echo "2. View Address Book"
+    echo "3. Insert Record"
+    echo "4. Delete Record"
+    echo "5. Modify Record"
+    echo "6. Exit"
+
+    echo "Enter choice:"
+    read ch
+
+    case $ch in
+
+    1)
+        touch address.txt
+        echo "Address Book Created"
+        ;;
+
+    2)
+        cat address.txt
+        ;;
+
+    3)
+        echo "Enter Name:"
+        read name
+        echo "Enter Phone:"
+        read phone
+        echo "$name $phone" >> address.txt
+        echo "Record Added"
+        ;;
+
+    4)
+        echo "Enter Name to Delete:"
+        read name
+        grep -v "^$name " address.txt > temp.txt
+        mv temp.txt address.txt
+        echo "Record Deleted"
+        ;;
+
+    5)
+        echo "Enter Name to Modify:"
+        read name
+        grep -v "^$name " address.txt > temp.txt
+        echo "Enter New Name:"
+        read newname
+        echo "Enter New Phone:"
+        read phone
+        echo "$newname $phone" >> temp.txt
+        mv temp.txt address.txt
+        echo "Record Modified"
+        ;;
+
+    6)
+        exit
+        ;;
+
+    *)
+        echo "Invalid Choice"
+        ;;
+    esac
+done
+
+Step 1: Open Terminal.
+Step 2: Create a file.
+nano address.sh
+Step 3: Paste the code and save it.
+Press Ctrl + O, Enter, then Ctrl + X.
+Step 4: Run the program.
+bash address.sh
