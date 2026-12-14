@@ -63,3 +63,6 @@ int main()
 
     return 0;
 }
+
+./sort_fork
+gcc -Wall sort_fork.c -o sort_fork
