@@ -1,0 +1,74 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+
+# Load dataset
+df = pd.read_csv("titanic.csv")
+
+# Display dataset
+print(df.head())
+
+# Data cleaning
+df.drop_duplicates(inplace=True)
+
+# Handle missing values
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])
+
+# Remove unnecessary columns
+df.drop(['Name', 'Ticket', 'Cabin'], axis=1, inplace=True)
+
+# Encoding categorical data
+le = LabelEncoder()
+df['Sex'] = le.fit_transform(df['Sex'])
+df['Embarked'] = le.fit_transform(df['Embarked'])
+
+# Statistical analysis
+print("\nStatistical Analysis:")
+print(df.describe())
+
+# Feature scaling
+scaler = StandardScaler()
+df[['Age', 'Fare']] = scaler.fit_transform(df[['Age', 'Fare']])
+
+# Data visualization
+df['Age'].hist()
+plt.title("Age Histogram")
+plt.show()
+
+df.boxplot(column='Fare')
+plt.title("Fare Boxplot")
+plt.show()
+
+# Split dataset
+X = df.drop('Survived', axis=1)
+y = df['Survived']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+print("\nTraining Data:", X_train.shape)
+print("Testing Data:", X_test.shape)
+
+print("\nData Preprocessing Completed!")
+
+
+
+
+#Step 1: Execute the program
+
+#Open the terminal in that folder and run:
+#python pr5.py
+
+#step 2: Download the Titanic dataset from: https://www.kaggle.com/datasets/yasserh/titanic-dataset?
+#Download Titanic Dataset – Kaggle- Download the CSV file.
+#- Rename it to titanic.csv.
+#- Keep it in the same folder as your Python program.
+
+#step 3:Step 3: Execute the program
+
+#Open the terminal in that folder and run:
+#python pr5.py
