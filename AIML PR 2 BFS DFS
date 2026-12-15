@@ -1,0 +1,49 @@
+
+import time
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [], 'E': ['H'],
+    'F': [], 'G': [], 'H': []
+}
+
+def bfs(start, goal):
+    q = [[start]]
+    visited = []
+    while q:
+        path = q.pop(0)
+        n = path[-1]
+        if n not in visited:
+            visited.append(n)
+            if n == goal:
+                return path, len(visited)
+            for x in graph[n]:
+                q.append(path + [x])
+    return None, len(visited)
+
+def dfs(start, goal):
+    s = [[start]]
+    visited = []
+    while s:
+        path = s.pop()
+        n = path[-1]
+        if n not in visited:
+            visited.append(n)
+            if n == goal:
+                return path, len(visited)
+            for x in reversed(graph[n]):
+                s.append(path + [x])
+    return None, len(visited)
+
+start, goal = 'A', 'H'
+
+for name, func in [('BFS', bfs), ('DFS', dfs)]:
+    t = time.time()
+    path, nodes = func(start, goal)
+    print("\n", name)
+    print("Path:", path)
+    print("Path Length:", len(path)-1 if path else 0)
+    print("Nodes Explored:", nodes)
+    print("Time:", time.time()-t)
