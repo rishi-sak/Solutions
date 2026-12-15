@@ -1,0 +1,37 @@
+
+# Smart Home Intelligent Agent
+
+def smart_home(temp, light, motion):
+    print("\n--- Smart Home Agent ---")
+
+    # Temperature control
+    if temp > 30:
+        print("AC: ON")
+        print("Fan: ON")
+    elif temp > 25:
+        print("AC: OFF")
+        print("Fan: ON")
+    else:
+        print("AC: OFF")
+        print("Fan: OFF")
+
+    # Light control
+    if light < 50:
+        print("Light: ON")
+    else:
+        print("Light: OFF")
+
+    # Security control
+    if motion == 1:
+        print("Security Alarm: ON")
+    else:
+        print("Security Alarm: OFF")
+
+
+# Taking sensor inputs
+temperature = int(input("Enter temperature: "))
+brightness = int(input("Enter brightness (0-100): "))
+motion = int(input("Enter motion (1=Detected, 0=Not Detected): "))
+
+# Calling intelligent agent
+smart_home(temperature, brightness, motion)
