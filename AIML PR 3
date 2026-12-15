@@ -1,0 +1,40 @@
+
+import heapq
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2), ('E', 5)],
+    'C': [('F', 3)],
+    'D': [('G', 5)],
+    'E': [('G', 2)],
+    'F': [('G', 3)],
+    'G': []
+}
+
+h = {'A': 7, 'B': 6, 'C': 4, 'D': 4,
+     'E': 2, 'F': 3, 'G': 0}
+
+def search(start, goal, astar):
+    pq = [(h[start] if not astar else 0, 0, start, [start])]
+    visited = set()
+
+    while pq:
+        _, cost, node, path = heapq.heappop(pq)
+
+        if node == goal:
+            return path, cost
+
+        if node in visited:
+            continue
+        visited.add(node)
+
+        for child, weight in graph[node]:
+            if child not in visited:
+                new_cost = cost + weight
+                priority = new_cost + h[child] if astar else h[child]
+                heapq.heappush(pq, (priority, new_cost, child, path + [child]))
+
+    return None, 0
+
+print("Greedy:", search('A', 'G', False))
+print("A*:", search('A', 'G', True))
