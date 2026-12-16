@@ -1,29 +1,38 @@
-
 # Rule-Based Expert System
 
-facts = ["fever", "cough"]
+def forward_chaining(facts):
+    if "fever" in facts and "cough" in facts:
+        facts.add("flu")
+    return facts
 
-rules = {
-    "flu": ["fever", "cough"],
-    "infection": ["fever"],
-    "doctor_visit": ["flu"]
-}
+
+def backward_chaining(facts, goal):
+    if goal == "flu":
+        return "fever" in facts and "cough" in facts
+    return goal in facts
+
+
+# Taking user input
+facts = set()
+
+if input("Fever? (yes/no): ").lower() == "yes":
+    facts.add("fever")
+
+if input("Cough? (yes/no): ").lower() == "yes":
+    facts.add("cough")
 
 # Forward Chaining
-print("Forward Chaining:")
-for result, conditions in rules.items():
-    if all(f in facts for f in conditions):
-        facts.append(result)
-        print("Inferred:", result)
+forward_chaining(facts)
+
+print("\nForward Chaining:")
+if "flu" in facts:
+    print("Possible Flu Detected")
+else:
+    print("Flu Not Detected")
 
 # Backward Chaining
-def backward(goal):
-    if goal in facts:
-        return True
-    if goal in rules:
-        return all(backward(f) for f in rules[goal])
-    return False
-
 print("\nBackward Chaining:")
-goal = "doctor_visit"
-print(goal, ":", backward(goal))
+if backward_chaining(facts, "flu"):
+    print("Possible Flu Detected")
+else:
+    print("Flu Not Detected")
